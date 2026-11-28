@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <%- include("header.ejs")%>
+<body>
+    <header>
+        <h2><a href="/">signup page
+        </a></h2>
+        <nav>
+        
+           
+        </nav>
+    </header>
+<main>
+      <form action="/register" method ="post">
+        <% errors.forEach(element => { %>    
+        <p class="notice"><%= errors %></p>
+         <% }); %>
+<fieldset>
+    <legend>creat an account</legend>
+        <label for="username"><small>username</small></label>
+        <input type="text" id="username" name="username" autocomplete="off">
+  
+        <label for="password"><small>password</small></label>
+        <input type="password" id="password" name="password" autocomplete="off">
+   
+    <br />
+    <button>sign up</button>
+
+</fieldset>
+</form>
+</main>
+    <footer> <small>&copy;my app</small></footer>
+</body>
+</html>

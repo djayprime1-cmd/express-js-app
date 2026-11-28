@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("header.ejs")%>
+
+</head>
+<body>
+    <header>
+        <h2><a href="/">primus app</a></h2>
+        <nav>
+            <% if (user){%>
+
+             <a href="/create-post">creat post</a> 
+             <a href="logout">logout</a>  
+                
+           <% }else{%>
+             <a href="/login">log in</a>
+
+           <% }%>
+           
+        </nav>
+             <h4><a href="/">homepage</a></h4>
+        <nav>
+            <a href="/signup">signup</a>
+        </nav>
+    </header>
+<main>
+    <form action="/register" method ="post">
+        <% errors.forEach(element => { %>    
+        <p class="notice"><%= errors %></p>
+         <% }); %>
+<fieldset>
+    <legend>creat an account</legend>
+        <label for="username"><small>username</small></label>
+        <input type="text" id="username" name="username" autocomplete="off">
+  
+        <label for="password"><small>password</small></label>
+        <input type="password" id="password" name="password" autocomplete="off">
+   
+    <br />
+    <button>sign up</button>
+
+</fieldset>
+</form>
+    <footer> <small>&copy;my app</small></footer>
+</body>
+</html>

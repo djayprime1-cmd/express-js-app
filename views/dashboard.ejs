@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("header.ejs")%>
+  <h4>welcome to your dashboard</h4>
+<body>
+    <header>
+        <h2><a href="/">homepage
+        </a></h2>
+        <nav>
+            <a href="/create-post">create post</a>
+           
+        </nav>
+    </header>
+<main>
+    <ul>
+        <% post.forEach(post =>{%>
+        <li><a href="/post/<%= post.id%>"><%=post.title %></a> created on <%=new Date(post.createdDate).getDate()%>/<%= new Date(post.createdDate).getMonth()+1%>/<%= new Date(post.createdDate).getFullYear() %> </li>
+    <%    }) %>
+    </ul>
+       
+    <footer> 
+</main>
+    <footer> <small>&copy;my app</small></footer>
+</body>
+</html>

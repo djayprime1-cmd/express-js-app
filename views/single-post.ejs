@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("header.ejs")%>
+<body>
+    <header>
+        <h2><a href="/">homepage
+        </a></h2>
+        <nav>
+            <a href="/signup">log in</a>
+        </nav>
+    </header>
+
+<h1><%= post.title%></h1> 
+<article>
+    <small>posted by <%= post.username %> on <%=new Date(post.createdDate).getDate()%>/<%= new Date(post.createdDate).getMonth()+1%>/<%= new Date(post.createdDate).getFullYear() %></small>
+<div><%=post.body%></div>
+</article>
+
+<a  href="/edit-post/<%= post.id %>"class = "button" >Edit post</a>
+<form  action="/delete-post/<%= post.id %>"method ="POST">
+<button><Det>delete post</Det></button>
+</form>
+
+<footer> 
+</main>
+    <footer> <small>&copy;my app</small></footer>
+</body>
+</html>

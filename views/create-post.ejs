@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <h2>create posts section</h2>
+  <%- include("header.ejs")%>
+<body>
+    <header>
+        <h2><a href="/">homepage
+        </a></h2>
+        <nav>
+            <a href="/signup">log in</a>
+        </nav>
+    </header>
+<main>
+       <form action="/create-post" method ="post">
+        <% errors.forEach(element => { %>    
+        <p class="notice"><%= errors %></p>
+         <% }); %>
+<fieldset>
+    <legend>create-post</legend>
+        <label for="title"><small>title</small></label>
+        <input type="text" id="title" name="title" autocomplete="off">
+  
+        <label for="boby"><small>content</small></label>
+        <textarea name="body" id="body"></textarea>
+   
+    <br />
+    <button>submit post</button>
+
+</fieldset>
+</form>
+    <footer> 
+</main>
+    <footer> <small>&copy;my app</small></footer>
+</body>
+</html>
